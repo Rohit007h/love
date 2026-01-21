@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pushpa ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Segoe UI',sans-serif;
+    height:100vh;
+    background:linear-gradient(120deg,#ff758c,#ff7eb3,#fad0c4);
+    background-size:300% 300%;
+    animation:bg 10s ease infinite;
+    overflow:hidden;
+    color:white;
+}
+@keyframes bg{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+.screen{
+    position:absolute;inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:25px;
+    text-align:center;
+}
+.active{display:flex}
+.card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(18px);
+    border-radius:25px;
+    padding:35px;
+    max-width:650px;
+    width:100%;
+    box-shadow:0 20px 50px rgba(0,0,0,0.3);
+    animation:fade 1.2s ease;
+}
+@keyframes fade{
+    from{opacity:0;transform:scale(.9)}
+    to{opacity:1;transform:scale(1)}
+}
+h1{font-size:34px;margin-bottom:15px}
+p{font-size:18px;line-height:1.7}
+button{
+    margin-top:22px;
+    padding:14px 34px;
+    border:none;
+    border-radius:40px;
+    background:#ff3366;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+button:hover{transform:scale(1.08)}
+img{
+    width:100%;
+    border-radius:18px;
+    margin:12px 0;
+}
+input{
+    padding:12px;
+    border-radius:25px;
+    border:none;
+    width:80%;
+    text-align:center;
+    font-size:16px;
+}
+.heart{
+    position:absolute;
+    font-size:18px;
+    opacity:.6;
+    animation:float 8s linear infinite;
+}
+@keyframes float{
+    from{transform:translateY(100vh)}
+    to{transform:translateY(-10vh)}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1">
+    <div class="card">
+        <h1 id="greet"></h1>
+        <p>This is not just a page. It is something I made quietly… for you.</p>
+        <button onclick="next(2)">Begin</button>
+    </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+    <div class="card">
+        <h1>Our Memories</h1>
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+        <button onclick="next(3)">Continue</button>
+    </div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="s3">
+    <div class="card">
+        <h1>Read This When…</h1>
+        <button onclick="show(1)">You Miss Me</button><br>
+        <button onclick="show(2)">You’re Sad</button><br>
+        <button onclick="show(3)">You’re Smiling</button>
+        <p id="msg" style="margin-top:18px"></p>
+        <button onclick="next(4)">One Last Thing</button>
+    </div>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="s4">
+    <div class="card">
+        <h1>Only Pushpa Can Enter 🔒</h1>
+        <input type="password" id="pass" placeholder="Password">
+        <button onclick="unlock()">Unlock</button>
+        <p id="err" style="margin-top:12px"></p>
+    </div>
+</div>
+
+<!-- SCREEN 5 -->
+<div class="screen" id="s5">
+    <div class="card">
+        <h1>My Truth</h1>
+        <p>
+            Pushpa, I don’t love you loudly.  
+            I love you consistently.
+        </p>
+        <p>
+            In chaos or calm,  
+            I choose you.
+        </p>
+        <p><strong>— Rohit</strong></p>
+    </div>
+</div>
+
+<script>
+const h=new Date().getHours();
+document.getElementById("greet").innerText=
+    h<12?"Good Morning Pushpa ❤️":
+    h<18?"Good Afternoon Pushpa ❤️":
+    "Good Evening Pushpa ❤️";
+
+function next(n){
+    document.getElementById("music").play();
+    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+    document.getElementById("s"+n).classList.add("active");
+}
+
+function show(n){
+    const m=[
+        "Distance doesn’t reduce love. It proves it.",
+        "You are stronger than this moment. And never alone.",
+        "Your smile is my favorite place."
+    ];
+    document.getElementById("msg").innerText=m[n-1];
+}
+
+function unlock(){
+    if(document.getElementById("pass").value.toLowerCase()=="pushpa"){
+        next(5);
+    }else{
+        document.getElementById("err").innerText="Nice try 😊";
+    }
+}
+
+for(let i=0;i<25;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(5+Math.random()*6)+"s";
+    document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
